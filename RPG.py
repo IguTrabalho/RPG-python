@@ -2,9 +2,11 @@ from abc import ABC, abstractmethod
 import random
 
 class Personagem(ABC):
-    def __init__(self, nome, energia):
+    def __init__(self, nome, energia, damage, defense):
         self.nome = nome
         self.energia = energia
+        self.damage = damage
+        self.defense = defense
     
     @abstractmethod
     def atk():
@@ -36,12 +38,24 @@ class Mage(Personagem): #mais forte especialmente
         pass
 
 class Warrior(Personagem): #mais forte fisicamente
-    def atk():
-        damage = random.randint(0, 100)
-        enemy.energia - damage
+    def atk(self, enemy):
+        self.damage = random.randint(0, 100)
+        #atacando
+        if enemy.defense > self.damage:
+            print("O inimigo boqueou seu ataque!")
+            return enemy.energia
+        else:
+            return enemy.energia - (self.damage - enemy.defense)
+        
     
-    def block():
-        pass
+    def block(self, enemy):
+        self.defense = random.randint(1, 100)
+        #defendendo
+        if self.defense > enemy.damage:
+            print("Voce bloqueou o ataque inimigo!")
+            return self.energia
+        else:
+            return self.energia - (enemy.damage - self.defense)
 
     def sp_atk():
         pass
@@ -49,8 +63,11 @@ class Warrior(Personagem): #mais forte fisicamente
     def sp_block():
         pass
 
-player = Warrior("Rit", 100)
-enemy = Mage("Diabo Gay", 40)
+player = Warrior("Rit", 100, 0, 0)
+enemy = Mage("Diabo Gay", 100, 0, 50)
 
-player.atk()
-print(enemy.energia)
+
+enemy.energia = player.atk(enemy)
+player.energia = player.block(enemy)
+print(f"Enemy life: {enemy.energia}")
+print(f"Your life: {player.energia}")
