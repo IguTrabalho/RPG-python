@@ -5,12 +5,17 @@ from Character import Character
 class Warrior(Character): #mais forte fisicamente
     def atk(self, enemy):
         self.damage = random.randint(0, 100)
+        self.damage += 15 #guerreiro possui ataque adicional
         #atacando
         if enemy.defense > self.damage:
             print("O inimigo boqueou seu ataque!")
             return enemy.energia
         else:
-            return enemy.energia - (self.damage - enemy.defense)
+            enemy.energia = enemy.energia - (self.damage - enemy.defense)
+            if enemy.energia <= 0:
+                print("Voce venceu!")
+                exit()
+            return enemy.energia
         
     
     def block(self, enemy):
@@ -20,7 +25,11 @@ class Warrior(Character): #mais forte fisicamente
             print("Voce bloqueou o ataque inimigo!")
             return self.energia
         else:
-            return self.energia - (enemy.damage - self.defense)
+            self.energia = self.energia - (enemy.damage - self.defense)
+            if self.energia <= 0:
+                print("Voce perdeu!")
+                exit()
+            return self.energia
 
     def sp_atk(self, enemy):
         self.spdamage = random.randint(0, 100)
@@ -29,7 +38,11 @@ class Warrior(Character): #mais forte fisicamente
             print("O inimigo boqueou seu ataque especial!")
             return enemy.energia
         else:
-            return enemy.energia - (self.spdamage - enemy.spdefense)
+            enemy.energia = enemy.energia - (self.spdamage - enemy.spdefense)
+            if enemy.energia <= 0:
+                print("Voce venceu!")
+                exit()
+            return enemy.energia
 
     def sp_block(self, enemy):
         self.spdefense = random.randint(0, 100)
@@ -38,4 +51,8 @@ class Warrior(Character): #mais forte fisicamente
             print("Voce bloqueou o ataque especial do inimigo!")
             return self.energia
         else:
-            return self.energia - (enemy.spdamage - self.spdefense)
+            self.energia = self.energia - (enemy.spdamage - self.spdefense)
+            if self.energia <= 0:
+                print("Voce perdeu!")
+                exit()
+            return self.energia
