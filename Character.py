@@ -24,3 +24,7 @@ class Character(ABC):
     @abstractmethod
     def sp_block():
         pass
+
+    @abstractmethod
+    def enemy():
+        pass
